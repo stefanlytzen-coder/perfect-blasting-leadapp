@@ -896,6 +896,7 @@ body::before {
   font-size: 15px;
   color: var(--text);
   letter-spacing: -0.02em;
+  text-decoration: none;
   /* Prevent logo from being clipped */
   flex-shrink: 0;
 }
@@ -904,6 +905,49 @@ body::before {
   .topbar-logo {
     font-size: 17px;
   }
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.topbar-nav-link {
+  display: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  transition:
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    color var(--dur-2) var(--ease-out);
+}
+
+@media (min-width: 640px) {
+  .topbar-nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (pointer: fine) {
+  .topbar-nav-link:hover {
+    background-color: var(--surface);
+    border-color: var(--muted);
+    color: var(--text);
+  }
+}
+
+.topbar-nav-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(10, 143, 61, 0.25), 0 0 0 1px var(--brand);
 }
 
 .topbar-actions {
