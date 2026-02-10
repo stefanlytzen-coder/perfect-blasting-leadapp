@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { PhoneIcon } from "./icons";
 
@@ -34,7 +35,14 @@ export function Topbar({ onGetQuote }: TopbarProps) {
 
   return (
     <header className="topbar">
-      <span className="topbar-logo">Perfect Blasting</span>
+      <div className="topbar-brand">
+        <Link href="/" className="topbar-logo">
+          Perfect Blasting
+        </Link>
+        <Link href="/landing-test" className="topbar-nav-link">
+          Landing (test)
+        </Link>
+      </div>
       <div className="topbar-actions">
         <a href="tel:42411179" className="btn btn-ghost">
           <PhoneIcon />
