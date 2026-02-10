@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
+import Image from "next/image";
 import { Topbar } from "@/components/Topbar";
 import { FAQ } from "@/components/FAQ";
 import { CheckIcon, PhoneIcon, StarIcon } from "@/components/icons";
@@ -140,6 +141,8 @@ const GALLERY_ITEMS = [
   "Facadeparti",
   "Industrikomponent",
 ] as const;
+
+const PROOF_IMAGE_SRC = "/proof/5-before.jpg";
 
 function TrustIcon({ type }: { type: (typeof TRUST_ITEMS)[number]["icon"] }) {
   if (type === "star") {
@@ -341,13 +344,25 @@ export function LandingTestClientPage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                     Før
                   </p>
-                  <div className="mt-3 h-32 rounded-lg bg-[linear-gradient(135deg,#E5E7EB,#D1D5DB)]" />
+                  <Image
+                    src={PROOF_IMAGE_SRC}
+                    alt="Før billede af overfladebehandling"
+                    width={900}
+                    height={600}
+                    className="mt-3 h-32 w-full rounded-lg object-cover"
+                  />
                 </div>
                 <div className="rounded-xl border border-[var(--brand-border)] bg-white p-4">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brandDark)]">
                     Efter
                   </p>
-                  <div className="mt-3 h-32 rounded-lg bg-[linear-gradient(135deg,#D7F2E3,#BCE7CF)]" />
+                  <Image
+                    src={PROOF_IMAGE_SRC}
+                    alt="Efter billede af overfladebehandling"
+                    width={900}
+                    height={600}
+                    className="mt-3 h-32 w-full rounded-lg object-cover"
+                  />
                 </div>
               </div>
               <p className="mt-4 text-sm text-[var(--muted)]">
@@ -518,13 +533,25 @@ export function LandingTestClientPage() {
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                       Før
                     </p>
-                    <div className="mt-2 h-28 rounded-lg bg-[linear-gradient(135deg,#E5E7EB,#D1D5DB)]" />
+                    <Image
+                      src={PROOF_IMAGE_SRC}
+                      alt={`${item} før`}
+                      width={900}
+                      height={600}
+                      className="mt-2 h-28 w-full rounded-lg object-cover"
+                    />
                   </div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--brandDark)]">
                       Efter
                     </p>
-                    <div className="mt-2 h-28 rounded-lg bg-[linear-gradient(135deg,#D7F2E3,#BCE7CF)]" />
+                    <Image
+                      src={PROOF_IMAGE_SRC}
+                      alt={`${item} efter`}
+                      width={900}
+                      height={600}
+                      className="mt-2 h-28 w-full rounded-lg object-cover"
+                    />
                   </div>
                 </div>
                 <p className="mt-3 text-sm font-medium">{item}</p>
